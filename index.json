@@ -1,5 +1,11 @@
 [
   {
+    "id": "2026-11-30T21-31-50.446Z-d818f2c",
+    "timestamp": "2026-11-30T21:31:50.446Z",
+    "revision": "d818f2cd12b80bae65f71e33de3ce412ab408aa6",
+    "hardware": "linux-x64-Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz"
+  },
+  {
     "id": "2026-11-23T20-22-53.545Z-d818f2c",
     "timestamp": "2026-11-23T20:22:53.545Z",
     "revision": "d818f2cd12b80bae65f71e33de3ce412ab408aa6",
