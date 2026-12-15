@@ -1,0 +1,772 @@
+{
+  "schema": 1,
+  "id": "2026-12-15T05-23-09.350Z-d818f2c",
+  "timestamp": "2026-12-15T05:23:09.350Z",
+  "revision": "d818f2cd12b80bae65f71e33de3ce412ab408aa6",
+  "sourceHash": "dd58cb2013b5b4c7fea221fe6fd5fe7e94eccdbc359e0018110e1d237e8383c4",
+  "sourceDirty": false,
+  "validation": {
+    "command": "bun test src",
+    "passed": 293,
+    "failed": 0
+  },
+  "quick": false,
+  "environment": {
+    "hardware": "linux-x64-AMD EPYC 9V45 96-Core Processor",
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "platform": "linux",
+    "arch": "x64",
+    "os": "7.0.0-1020-azure",
+    "runtime": "Bun 1.3.6",
+    "logicalCpus": 4,
+    "totalMemory": 16759431168
+  },
+  "fixture": {
+    "sha256": "9e2f13955a416cf0a9b62ca0dde91f28d2bfb4c67abaeda40d82ae175270b478",
+    "operations": 259778,
+    "finalLength": 104852,
+    "source": "https://github.com/automerge/automerge-perf/tree/master/edit-by-index"
+  },
+  "methodology": {
+    "samples": 5,
+    "warmup": "One complete untimed run of each workload",
+    "timing": "Sequential isolated processes; fresh replay/load replicas; unchanged-state encoding allows native caches; materialization included; GC and validation outside timers",
+    "batching": "Full trace: one bulk transaction. Synthetic and 10K live trace: one transaction per edit.",
+    "scope": "Plain text, UTF-16 offsets. No observers, rich text, undo manager, or network transport. Native full-state formats; Yjs update V2.",
+    "correctness": "Every timed output checked against an exact string oracle; decoded text verified; two replicas must converge."
+  },
+  "libraries": [
+    {
+      "id": "run",
+      "name": "@iamnbutler/crdt",
+      "version": "0.2.0",
+      "measurements": [
+        {
+          "id": "trace",
+          "label": "Editing trace · 259,778",
+          "unit": "ms",
+          "operations": 259778,
+          "status": "ok",
+          "samples": [
+            61.70548699999995,
+            60.690315,
+            61.36959999999999,
+            63.419659000000024,
+            58.98957900000005
+          ],
+          "median": 61.36959999999999,
+          "min": 58.98957900000005,
+          "max": 63.419659000000024,
+          "detail": "One transaction for bulk replay; commit and final text included."
+        },
+        {
+          "id": "append",
+          "label": "Append · 10,000",
+          "unit": "ms",
+          "operations": 10000,
+          "status": "ok",
+          "samples": [
+            0.9162420000000111,
+            0.7783339999999725,
+            0.7293200000000297,
+            1.1430950000000166,
+            0.6389850000000479
+          ],
+          "median": 0.7783339999999725,
+          "min": 0.6389850000000479,
+          "max": 1.1430950000000166,
+          "detail": "Each edit commits individually; final text included."
+        },
+        {
+          "id": "prepend",
+          "label": "Prepend · 10,000",
+          "unit": "ms",
+          "operations": 10000,
+          "status": "ok",
+          "samples": [
+            2.247400999999968,
+            3.6070330000000013,
+            2.6440600000000813,
+            4.000917999999956,
+            2.18453599999998
+          ],
+          "median": 2.6440600000000813,
+          "min": 2.18453599999998,
+          "max": 4.000917999999956,
+          "detail": "Each edit commits individually; final text included."
+        },
+        {
+          "id": "random",
+          "label": "Random edits · 10,000",
+          "unit": "ms",
+          "operations": 10000,
+          "status": "ok",
+          "samples": [
+            11.765455000000088,
+            10.212741999999935,
+            13.274162000000047,
+            9.719176999999945,
+            9.454347999999982
+          ],
+          "median": 10.212741999999935,
+          "min": 9.454347999999982,
+          "max": 13.274162000000047,
+          "detail": "Each edit commits individually; final text included."
+        },
+        {
+          "id": "live",
+          "label": "Individual edits · 10,000",
+          "unit": "ms",
+          "operations": 10000,
+          "status": "ok",
+          "samples": [
+            1.8545579999999973,
+            1.8477480000000241,
+            2.374413000000004,
+            1.5253719999999475,
+            1.5525230000000647
+          ],
+          "median": 1.8477480000000241,
+          "min": 1.5253719999999475,
+          "max": 2.374413000000004,
+          "detail": "Each edit commits individually; final text included."
+        },
+        {
+          "id": "encode",
+          "label": "Encode unchanged state",
+          "unit": "ms",
+          "operations": 1,
+          "status": "ok",
+          "samples": [
+            0.052218999999922744,
+            0.050136000000065906,
+            0.025969000000031883,
+            0.023926999999957843,
+            0.021382000000130574
+          ],
+          "median": 0.025969000000031883,
+          "min": 0.021382000000130574,
+          "max": 0.052218999999922744,
+          "detail": "Repeated encoding of an unchanged trace state after warmup. Native caches are allowed; Yjs uses update V2."
+        },
+        {
+          "id": "decode",
+          "label": "Load full trace state",
+          "unit": "ms",
+          "operations": 1,
+          "status": "ok",
+          "samples": [
+            15.207079000000022,
+            11.559012999999823,
+            18.426425999999992,
+            9.874451000000136,
+            8.46590500000002
+          ],
+          "median": 11.559012999999823,
+          "min": 8.46590500000002,
+          "max": 18.426425999999992,
+          "detail": "Create a usable replica from encoded state and materialize its text."
+        },
+        {
+          "id": "size",
+          "label": "Full trace state size",
+          "unit": "bytes",
+          "operations": 1,
+          "status": "ok",
+          "samples": [
+            88147
+          ],
+          "median": 88147,
+          "min": 88147,
+          "max": 88147,
+          "detail": "Native saved-state bytes; no additional transport compression."
+        },
+        {
+          "id": "encode-changed",
+          "label": "Encode after editing",
+          "unit": "ms",
+          "operations": 2,
+          "status": "ok",
+          "samples": [
+            7.8749330000000555,
+            7.985861999999997,
+            7.0244299999999384,
+            5.655684999999949,
+            6.316201999999976
+          ],
+          "median": 7.0244299999999384,
+          "min": 5.655684999999949,
+          "max": 7.985861999999997,
+          "detail": "First encoding after appending and deleting one character in a fresh trace replica. Setup and validation excluded."
+        },
+        {
+          "id": "merge",
+          "label": "Merge two 5,000-edit peers",
+          "unit": "ms",
+          "operations": 10000,
+          "status": "ok",
+          "samples": [
+            0.4414670000001024,
+            0.45607799999993404,
+            0.4222869999998693,
+            0.4694079999999303,
+            0.477820999999949
+          ],
+          "median": 0.45607799999993404,
+          "min": 0.4222869999998693,
+          "max": 0.477820999999949,
+          "detail": "Both imports and final texts timed. Shared-base setup, local edits, and encoding excluded."
+        }
+      ]
+    },
+    {
+      "id": "loro",
+      "name": "Loro",
+      "version": "1.16.1",
+      "measurements": [
+        {
+          "id": "trace",
+          "label": "Editing trace · 259,778",
+          "unit": "ms",
+          "operations": 259778,
+          "status": "ok",
+          "samples": [
+            275.69354699999997,
+            275.3812160000001,
+            268.75186199999985,
+            268.8031390000001,
+            267.36845399999993
+          ],
+          "median": 268.8031390000001,
+          "min": 267.36845399999993,
+          "max": 275.69354699999997,
+          "detail": "One transaction for bulk replay; commit and final text included."
+        },
+        {
+          "id": "append",
+          "label": "Append · 10,000",
+          "unit": "ms",
+          "operations": 10000,
+          "status": "ok",
+          "samples": [
+            15.440079999999853,
+            15.72805399999993,
+            17.219325000000026,
+            15.058774000000085,
+            14.783509000000095
+          ],
+          "median": 15.440079999999853,
+          "min": 14.783509000000095,
+          "max": 17.219325000000026,
+          "detail": "Each edit commits individually; final text included."
+        },
+        {
+          "id": "prepend",
+          "label": "Prepend · 10,000",
+          "unit": "ms",
+          "operations": 10000,
+          "status": "ok",
+          "samples": [
+            22.278109000000313,
+            21.504261000000042,
+            22.23327100000006,
+            21.67662100000007,
+            22.25484400000005
+          ],
+          "median": 22.23327100000006,
+          "min": 21.504261000000042,
+          "max": 22.278109000000313,
+          "detail": "Each edit commits individually; final text included."
+        },
+        {
+          "id": "random",
+          "label": "Random edits · 10,000",
+          "unit": "ms",
+          "operations": 10000,
+          "status": "ok",
+          "samples": [
+            31.773118000000068,
+            26.862576999999874,
+            29.307156000000305,
+            29.353376000000026,
+            26.34656800000039
+          ],
+          "median": 29.307156000000305,
+          "min": 26.34656800000039,
+          "max": 31.773118000000068,
+          "detail": "Each edit commits individually; final text included."
+        },
+        {
+          "id": "live",
+          "label": "Individual edits · 10,000",
+          "unit": "ms",
+          "operations": 10000,
+          "status": "ok",
+          "samples": [
+            16.992572999999993,
+            16.950418999999783,
+            17.046703999999863,
+            16.7713090000002,
+            16.87423499999977
+          ],
+          "median": 16.950418999999783,
+          "min": 16.7713090000002,
+          "max": 17.046703999999863,
+          "detail": "Each edit commits individually; final text included."
+        },
+        {
+          "id": "encode",
+          "label": "Encode unchanged state",
+          "unit": "ms",
+          "operations": 1,
+          "status": "ok",
+          "samples": [
+            3.00056799999993,
+            1.327183000000332,
+            1.1493450000002667,
+            1.0742309999995996,
+            0.9212099999999737
+          ],
+          "median": 1.1493450000002667,
+          "min": 0.9212099999999737,
+          "max": 3.00056799999993,
+          "detail": "Repeated encoding of an unchanged trace state after warmup. Native caches are allowed; Yjs uses update V2."
+        },
+        {
+          "id": "decode",
+          "label": "Load full trace state",
+          "unit": "ms",
+          "operations": 1,
+          "status": "ok",
+          "samples": [
+            1.4219960000000356,
+            1.8426500000000487,
+            1.8086490000000595,
+            1.5489480000001095,
+            1.2161949999999706
+          ],
+          "median": 1.5489480000001095,
+          "min": 1.2161949999999706,
+          "max": 1.8426500000000487,
+          "detail": "Create a usable replica from encoded state and materialize its text."
+        },
+        {
+          "id": "size",
+          "label": "Full trace state size",
+          "unit": "bytes",
+          "operations": 1,
+          "status": "ok",
+          "samples": [
+            251358
+          ],
+          "median": 251358,
+          "min": 251358,
+          "max": 251358,
+          "detail": "Native saved-state bytes; no additional transport compression."
+        },
+        {
+          "id": "encode-changed",
+          "label": "Encode after editing",
+          "unit": "ms",
+          "operations": 2,
+          "status": "ok",
+          "samples": [
+            2.5079940000000533,
+            2.687445000000025,
+            3.2010409999998046,
+            2.4769780000001447,
+            2.4751960000003237
+          ],
+          "median": 2.5079940000000533,
+          "min": 2.4751960000003237,
+          "max": 3.2010409999998046,
+          "detail": "First encoding after appending and deleting one character in a fresh trace replica. Setup and validation excluded."
+        },
+        {
+          "id": "merge",
+          "label": "Merge two 5,000-edit peers",
+          "unit": "ms",
+          "operations": 10000,
+          "status": "ok",
+          "samples": [
+            4.007387999999992,
+            3.206388000000061,
+            2.5601440000000366,
+            2.68769599999996,
+            1.3713999999999942
+          ],
+          "median": 2.68769599999996,
+          "min": 1.3713999999999942,
+          "max": 4.007387999999992,
+          "detail": "Both imports and final texts timed. Shared-base setup, local edits, and encoding excluded."
+        }
+      ]
+    },
+    {
+      "id": "yjs",
+      "name": "Yjs",
+      "version": "13.6.32",
+      "measurements": [
+        {
+          "id": "trace",
+          "label": "Editing trace · 259,778",
+          "unit": "ms",
+          "operations": 259778,
+          "status": "ok",
+          "samples": [
+            1093.5255260000001,
+            1167.167712,
+            1167.7617680000003,
+            1210.5549259999998,
+            1334.5975820000003
+          ],
+          "median": 1167.7617680000003,
+          "min": 1093.5255260000001,
+          "max": 1334.5975820000003,
+          "detail": "One transaction for bulk replay; commit and final text included."
+        },
+        {
+          "id": "append",
+          "label": "Append · 10,000",
+          "unit": "ms",
+          "operations": 10000,
+          "status": "ok",
+          "samples": [
+            22.794687000000522,
+            33.90549200000078,
+            18.92084100000011,
+            18.259633000000576,
+            18.46248900000046
+          ],
+          "median": 18.92084100000011,
+          "min": 18.259633000000576,
+          "max": 33.90549200000078,
+          "detail": "Each edit commits individually; final text included."
+        },
+        {
+          "id": "prepend",
+          "label": "Prepend · 10,000",
+          "unit": "ms",
+          "operations": 10000,
+          "status": "ok",
+          "samples": [
+            18.265000999999756,
+            19.641507999999703,
+            20.64152699999977,
+            17.23660000000018,
+            18.77048400000058
+          ],
+          "median": 18.77048400000058,
+          "min": 17.23660000000018,
+          "max": 20.64152699999977,
+          "detail": "Each edit commits individually; final text included."
+        },
+        {
+          "id": "random",
+          "label": "Random edits · 10,000",
+          "unit": "ms",
+          "operations": 10000,
+          "status": "ok",
+          "samples": [
+            34.86162500000046,
+            39.88886000000002,
+            33.305348999999296,
+            39.50869500000044,
+            45.87420099999963
+          ],
+          "median": 39.50869500000044,
+          "min": 33.305348999999296,
+          "max": 45.87420099999963,
+          "detail": "Each edit commits individually; final text included."
+        },
+        {
+          "id": "live",
+          "label": "Individual edits · 10,000",
+          "unit": "ms",
+          "operations": 10000,
+          "status": "ok",
+          "samples": [
+            27.423854000000574,
+            27.117089999999735,
+            47.377534000000196,
+            30.944676000000072,
+            30.793467999999848
+          ],
+          "median": 30.793467999999848,
+          "min": 27.117089999999735,
+          "max": 47.377534000000196,
+          "detail": "Each edit commits individually; final text included."
+        },
+        {
+          "id": "encode",
+          "label": "Encode unchanged state",
+          "unit": "ms",
+          "operations": 1,
+          "status": "ok",
+          "samples": [
+            9.451482999999826,
+            8.029876999999942,
+            4.9245110000010754,
+            5.389533000001393,
+            4.7882750000007945
+          ],
+          "median": 5.389533000001393,
+          "min": 4.7882750000007945,
+          "max": 9.451482999999826,
+          "detail": "Repeated encoding of an unchanged trace state after warmup. Native caches are allowed; Yjs uses update V2."
+        },
+        {
+          "id": "decode",
+          "label": "Load full trace state",
+          "unit": "ms",
+          "operations": 1,
+          "status": "ok",
+          "samples": [
+            15.980085000000145,
+            14.531167000000096,
+            10.870372999999745,
+            9.000412999999753,
+            8.919049999998606
+          ],
+          "median": 10.870372999999745,
+          "min": 8.919049999998606,
+          "max": 15.980085000000145,
+          "detail": "Create a usable replica from encoded state and materialize its text."
+        },
+        {
+          "id": "size",
+          "label": "Full trace state size",
+          "unit": "bytes",
+          "operations": 1,
+          "status": "ok",
+          "samples": [
+            159929
+          ],
+          "median": 159929,
+          "min": 159929,
+          "max": 159929,
+          "detail": "Native saved-state bytes; no additional transport compression."
+        },
+        {
+          "id": "encode-changed",
+          "label": "Encode after editing",
+          "unit": "ms",
+          "operations": 2,
+          "status": "ok",
+          "samples": [
+            2.559150999999474,
+            3.851952999999412,
+            4.090382000000318,
+            2.692343000000619,
+            2.511279000000286
+          ],
+          "median": 2.692343000000619,
+          "min": 2.511279000000286,
+          "max": 4.090382000000318,
+          "detail": "First encoding after appending and deleting one character in a fresh trace replica. Setup and validation excluded."
+        },
+        {
+          "id": "merge",
+          "label": "Merge two 5,000-edit peers",
+          "unit": "ms",
+          "operations": 10000,
+          "status": "ok",
+          "samples": [
+            0.39267199999994773,
+            0.4186120000013034,
+            0.2922309999994468,
+            0.2645090000005439,
+            0.40383899999869755
+          ],
+          "median": 0.39267199999994773,
+          "min": 0.2645090000005439,
+          "max": 0.4186120000013034,
+          "detail": "Both imports and final texts timed. Shared-base setup, local edits, and encoding excluded."
+        }
+      ]
+    },
+    {
+      "id": "automerge",
+      "name": "Automerge",
+      "version": "3.4.1",
+      "measurements": [
+        {
+          "id": "trace",
+          "label": "Editing trace · 259,778",
+          "unit": "ms",
+          "operations": 259778,
+          "status": "ok",
+          "samples": [
+            41354.065223000005,
+            40160.27753000001,
+            40415.773786000005,
+            39825.91190799998,
+            41223.576992999995
+          ],
+          "median": 40415.773786000005,
+          "min": 39825.91190799998,
+          "max": 41354.065223000005,
+          "detail": "One transaction for bulk replay; commit and final text included."
+        },
+        {
+          "id": "append",
+          "label": "Append · 10,000",
+          "unit": "ms",
+          "operations": 10000,
+          "status": "ok",
+          "samples": [
+            275.13258700000006,
+            274.7231900000188,
+            273.67013600000064,
+            270.95664800002123,
+            257.7662610000116
+          ],
+          "median": 273.67013600000064,
+          "min": 257.7662610000116,
+          "max": 275.13258700000006,
+          "detail": "Each edit commits individually; final text included."
+        },
+        {
+          "id": "prepend",
+          "label": "Prepend · 10,000",
+          "unit": "ms",
+          "operations": 10000,
+          "status": "ok",
+          "samples": [
+            268.97908499999903,
+            300.5884569999762,
+            267.5261729999911,
+            271.8462399999844,
+            268.6368089999887
+          ],
+          "median": 268.97908499999903,
+          "min": 267.5261729999911,
+          "max": 300.5884569999762,
+          "detail": "Each edit commits individually; final text included."
+        },
+        {
+          "id": "random",
+          "label": "Random edits · 10,000",
+          "unit": "ms",
+          "operations": 10000,
+          "status": "ok",
+          "samples": [
+            359.6863069999963,
+            403.2889960000175,
+            361.5036979999859,
+            355.1063870000071,
+            361.6747159999795
+          ],
+          "median": 361.5036979999859,
+          "min": 355.1063870000071,
+          "max": 403.2889960000175,
+          "detail": "Each edit commits individually; final text included."
+        },
+        {
+          "id": "live",
+          "label": "Individual edits · 10,000",
+          "unit": "ms",
+          "operations": 10000,
+          "status": "ok",
+          "samples": [
+            343.8098969999992,
+            345.6217550000001,
+            344.43825300000026,
+            339.0706179999979,
+            342.4419409999973
+          ],
+          "median": 343.8098969999992,
+          "min": 339.0706179999979,
+          "max": 345.6217550000001,
+          "detail": "Each edit commits individually; final text included."
+        },
+        {
+          "id": "encode",
+          "label": "Encode unchanged state",
+          "unit": "ms",
+          "operations": 1,
+          "status": "ok",
+          "samples": [
+            7.7798299999849405,
+            9.4345869999961,
+            7.200966999982484,
+            7.234977000014624,
+            6.612768999999389
+          ],
+          "median": 7.234977000014624,
+          "min": 6.612768999999389,
+          "max": 9.4345869999961,
+          "detail": "Repeated encoding of an unchanged trace state after warmup. Native caches are allowed; Yjs uses update V2."
+        },
+        {
+          "id": "decode",
+          "label": "Load full trace state",
+          "unit": "ms",
+          "operations": 1,
+          "status": "ok",
+          "samples": [
+            100.76973499997985,
+            94.51163199997973,
+            88.92934900001273,
+            90.2959409999894,
+            90.51659399998607
+          ],
+          "median": 90.51659399998607,
+          "min": 88.92934900001273,
+          "max": 100.76973499997985,
+          "detail": "Create a usable replica from encoded state and materialize its text."
+        },
+        {
+          "id": "size",
+          "label": "Full trace state size",
+          "unit": "bytes",
+          "operations": 1,
+          "status": "ok",
+          "samples": [
+            129103
+          ],
+          "median": 129103,
+          "min": 129103,
+          "max": 129103,
+          "detail": "Native saved-state bytes; no additional transport compression."
+        },
+        {
+          "id": "encode-changed",
+          "label": "Encode after editing",
+          "unit": "ms",
+          "operations": 2,
+          "status": "ok",
+          "samples": [
+            6.371535000012955,
+            6.312115000007907,
+            6.47981799999252,
+            6.360408000007737,
+            6.201998999982607
+          ],
+          "median": 6.360408000007737,
+          "min": 6.201998999982607,
+          "max": 6.47981799999252,
+          "detail": "First encoding after appending and deleting one character in a fresh trace replica. Setup and validation excluded."
+        },
+        {
+          "id": "merge",
+          "label": "Merge two 5,000-edit peers",
+          "unit": "ms",
+          "operations": 10000,
+          "status": "ok",
+          "samples": [
+            19.156286999990698,
+            22.575868000014452,
+            18.60000800000853,
+            18.80634999999893,
+            20.575158999999985
+          ],
+          "median": 19.156286999990698,
+          "min": 18.60000800000853,
+          "max": 22.575868000014452,
+          "detail": "Both imports and final texts timed. Shared-base setup, local edits, and encoding excluded."
+        }
+      ]
+    }
+  ]
+}
